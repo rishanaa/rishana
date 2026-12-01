@@ -1,0 +1,17 @@
+.page {
+  width: min(100% - 40px, 960px);
+  margin-inline: auto;
+  padding-block: clamp(36px, 8vw, 100px);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
+}
+
+.page nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 24px; font-size: 1rem; letter-spacing: normal; }
+.page a { color: var(--pista); text-decoration: underline; text-underline-offset: .2em; }
+.page h1 { margin-block: 32px 16px; font-size: clamp(2.35rem, 7vw, 4.5rem); line-height: 1.05; }
+.page h2 { margin-block: 28px 8px; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--ivory); }
+.page p + p { margin-top: 12px; }
+.page figure { margin: 32px 0; }
+.page figure img { width: 100%; height: auto; border-radius: 12px; }
+.page figcaption { margin-top: 8px; font-size: 1rem; }
+.page li + li { margin-top: 8px; }
