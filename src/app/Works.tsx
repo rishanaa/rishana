@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import SectionHeading, { headingOffset } from "./SectionHeading";
 import { useEffect, useRef } from "react";
 
 import { recentProjects } from "./projects";
 
-function ProjectCard({ project, index }: { project: (typeof recentProjects)[number]; index: number }) {
+function ProjectCard({ project, index, showCaseStudy }: { project: (typeof recentProjects)[number]; index: number; showCaseStudy: boolean }) {
   return (
     <article className="recent-project" style={{ zIndex: index + 1 }}>
       <div className={`recent-project-art recent-project-art--${project.theme}`}>
@@ -19,7 +20,9 @@ function ProjectCard({ project, index }: { project: (typeof recentProjects)[numb
       </div>
       <div className="recent-project-copy">
         <p className="recent-project-category"><b>{String(index + 1).padStart(2, "0")}</b>{project.category}</p>
-        <h3 className="recent-project-mask"><span>{project.name}</span></h3>
+        <h3 className="recent-project-mask">
+          <span>{showCaseStudy ? <Link href={`/work/${project.slug}`} aria-label={`${project.name} case study`}>{project.name}</Link> : project.name}</span>
+        </h3>
         <p className="recent-project-summary">{project.name} {project.summary}.</p>
         <div className="recent-project-actions">
           <a className="recent-project-open" href={project.figma} target="_blank" rel="noreferrer">
@@ -38,7 +41,7 @@ function ProjectCard({ project, index }: { project: (typeof recentProjects)[numb
 
 const clampProgress = (value: number) => Math.min(1, Math.max(0, value));
 
-export default function Works() {
+export default function Works({ showCaseStudies = false }: { showCaseStudies?: boolean }) {
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -97,7 +100,7 @@ export default function Works() {
         <p>Selected work</p>
         <SectionHeading id="works-heading">Recent <em>projects</em></SectionHeading>
       </header>
-      {recentProjects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}
+      {recentProjects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} showCaseStudy={showCaseStudies} />)}
     </section>
   );
 }
