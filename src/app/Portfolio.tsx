@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Interactions from "./Interactions";
 import Works from "./Works";
 import SectionHeading from "./SectionHeading";
 import "./works.css";
 import "./expertise.css";
+import "./home-hero.css";
 
 function ExpertiseTitle({ children, secondLine }: { children: string; secondLine: string }) {
   return (
@@ -39,10 +41,35 @@ export default function Portfolio({ forUae = false }: { forUae?: boolean }) {
 <a className="skip" href="#works">Skip to content</a>
 <main>
 <div className="page-width">
-<section className="hero" aria-label="Introduction" data-node-id="2014:152">
+<section className={forUae ? "hero" : "home-hero"} aria-label="Introduction" data-node-id="2014:152">
 <nav aria-label="Main navigation"><a href="#about">About</a><a className="active" href="#works">Works</a><a href="#contact">Contact</a></nav>
-<h1>{forUae ? "DESIGNER" : "PORTFOLIO"}</h1><img className="hero-portrait" src="/assets/hero.png" alt="Rishana wearing a light hijab and dark blazer" />
-<p className="hero-statement">{forUae ? <><span>Creative <strong>Web designer</strong> </span><span>in UAE, Bringing</span><span><b>Ideas To Life.</b></span></> : <><span><strong>Designing</strong> beautiful,</span><span>simple, and user-friendly</span><span><b>digital experiences.</b></span></>}</p>
+{forUae ? (
+  <>
+    <h1>DESIGNER</h1>
+    <img className="hero-portrait" src="/assets/hero.png" alt="Rishana wearing a light hijab and dark blazer" />
+    <p className="hero-statement"><span>Creative <strong>Web designer</strong> </span><span>in UAE, Bringing</span><span><b>Ideas To Life.</b></span></p>
+  </>
+) : (
+  <>
+    <div className="home-hero-copy">
+      <p className="home-hero-role"><span aria-hidden="true" />UI / UX Designer &amp; Developer</p>
+      <h1>
+        <strong>Designing</strong> beautiful,<br />
+        simple, and user-<br />
+        friendly <b>digital<br />experiences.</b>
+      </h1>
+    </div>
+    <Image
+      className="home-hero-portrait"
+      src="/assets/hero.png"
+      alt="Rishana wearing a light hijab and dark blazer"
+      width={1326}
+      height={1187}
+      sizes="(max-width: 700px) clamp(279px, 88vw, 469px), min(40.4vw, 581px)"
+      fetchPriority="high"
+    />
+  </>
+)}
 </section>
 <div className="tools-strip" aria-label="Design and development tools"><div className="tools-marquee"><div className="tools-track">
 <span><span className="figma-icon"><img src="/assets/11dfe.svg" alt="" /><img src="/assets/1fc1e.svg" alt="" /></span>Figma</span><span><img src="/assets/35f0e.svg" alt="" />Photoshop</span><span><img src="/assets/6e614.svg" alt="" />Illustrator</span><span><img src="/assets/9571d.svg" alt="" />InDesign</span><span><img src="/assets/9d9f2.svg" alt="" />Codex</span><span><img src="/assets/0dba7.svg" alt="" />Claude</span><span><img src="/assets/e510d.svg" alt="" />Next js</span><span><img src="/assets/1ad8e.svg" alt="" />Git</span>
