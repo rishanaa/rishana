@@ -54,6 +54,19 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   .expertise-copy{font-size:16px;line-height:1.5;padding:0 17px 25px}
 }
 .about-copy .intro{line-height:3}
+.about .socials{align-items:center;flex-wrap:wrap}
+.about .socials a.download-cv{
+  width:auto;
+  height:clamp(40px,calc(55 * var(--u)),55px);
+  padding-inline:clamp(12px,1.4vw,20px);
+  border-radius:999px;
+  background:var(--pista);
+  color:var(--green);
+  font-size:clamp(14px,calc(18 * var(--u)),18px);
+  font-weight:700;
+  white-space:nowrap
+}
+.about .socials a.download-cv:hover{background:var(--ivory)}
 
 /* Mobile About Me proportions and typography from ABOUT.pdf (402 × 880). */
 @media(max-width:700px){
@@ -67,6 +80,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   .about-copy p:not(.intro){margin-top:4.57cqw}
   .about .socials{margin-top:5.73cqw;gap:4.03cqw}
   .about .socials a{width:10.126cqw;height:10.126cqw}
+  .about .socials a.download-cv{height:10.126cqw;font-size:16px}
   .about .behance img{width:4.347cqw}
 }
 /* Match the Skills PDF: active arrow right, inactive arrows up-right. */

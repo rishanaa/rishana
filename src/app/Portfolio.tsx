@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroLogos from "./HeroLogos";
 import Interactions from "./Interactions";
 import Works from "./Works";
 import SectionHeading from "./SectionHeading";
@@ -41,35 +41,23 @@ export default function Portfolio({ forUae = false }: { forUae?: boolean }) {
 <a className="skip" href="#works">Skip to content</a>
 <main>
 <div className="page-width">
-<section className={forUae ? "hero" : "home-hero"} aria-label="Introduction" data-node-id="2014:152">
+<section className="home-hero" aria-label="Introduction" data-node-id="2014:152">
 <nav aria-label="Main navigation"><a href="#about">About</a><a className="active" href="#works">Works</a><a href="#contact">Contact</a></nav>
-{forUae ? (
-  <>
-    <h1>DESIGNER</h1>
-    <img className="hero-portrait" src="/assets/hero.png" alt="Rishana wearing a light hijab and dark blazer" />
-    <p className="hero-statement"><span>Creative <strong>Web designer</strong> </span><span>in UAE, Bringing</span><span><b>Ideas To Life.</b></span></p>
-  </>
-) : (
-  <>
-    <div className="home-hero-copy">
-      <p className="home-hero-role"><span aria-hidden="true" />UI / UX Designer &amp; Developer</p>
-      <h1>
+<div className="home-hero-copy">
+  <p className="home-hero-role"><span aria-hidden="true" />UI / UX Designer &amp; Developer</p>
+  <h1>
+    {forUae ? (
+      <><strong>Blending</strong> creativity and technology to build better <b>digital experiences.</b></>
+    ) : (
+      <>
         <strong>Designing</strong> beautiful,<br />
         simple, and user-<br />
         friendly <b>digital<br />experiences.</b>
-      </h1>
-    </div>
-    <Image
-      className="home-hero-portrait"
-      src="/assets/hero.png"
-      alt="Rishana wearing a light hijab and dark blazer"
-      width={1326}
-      height={1187}
-      sizes="(max-width: 700px) clamp(279px, 88vw, 469px), min(40.4vw, 581px)"
-      fetchPriority="high"
-    />
-  </>
-)}
+      </>
+    )}
+  </h1>
+</div>
+<HeroLogos />
 </section>
 <div className="tools-strip" aria-label="Design and development tools"><div className="tools-marquee"><div className="tools-track">
 <span><span className="figma-icon"><img src="/assets/11dfe.svg" alt="" /><img src="/assets/1fc1e.svg" alt="" /></span>Figma</span><span><img src="/assets/35f0e.svg" alt="" />Photoshop</span><span><img src="/assets/6e614.svg" alt="" />Illustrator</span><span><img src="/assets/9571d.svg" alt="" />InDesign</span><span><img src="/assets/9d9f2.svg" alt="" />Codex</span><span><img src="/assets/0dba7.svg" alt="" />Claude</span><span><img src="/assets/e510d.svg" alt="" />Next js</span><span><img src="/assets/1ad8e.svg" alt="" />Git</span>
@@ -137,7 +125,7 @@ export default function Portfolio({ forUae = false }: { forUae?: boolean }) {
 </details>
 </section>
 <div className="page-width">
-<section className="about" id="about" data-node-id="2064:175"><SectionHeading className="mobile-heading">About <em>Me.</em></SectionHeading><div className="about-picture"><img src="/assets/0daa2.png" alt="Portrait of Rishana in an embroidered top" /></div><div className="about-copy"><p className="intro">I’m Rishana, UI/UX Designer</p><h3>I don't just design how things look<br />I understand how they work.</h3><p>{forUae ? "I am Rishana A M, a UI/UX designer and frontend developer working remotely with businesses and product teams across the UAE." : "With a background in frontend development, I bring together design thinking and technical knowledge to create intuitive, user-friendly digital experiences."}</p><p>{forUae ? "We start with your audience, goals, and brand materials. I sketch the site structure and review the key screens with you in Figma before we agree on the build and handoff." : "My skills extend to Adobe Photoshop and Illustrator, complementing my UI/UX design expertise with visual creativity."}</p><p>{forUae ? "If your site needs English and Arabic content, share both in the brief so we can review how each version reads and lays out on mobile and desktop." : "By leveraging AI tools like Claude and Codex, I streamline the entire website creation process — from UX ideation and UI design to functional development."}</p><div className="socials"><a href="https://www.linkedin.com/in/rishana-a-m-40b607248" aria-label="LinkedIn" target="_blank" rel="noreferrer"><img src="/assets/148aa.svg" alt="" /></a><a href="https://www.behance.net/rishanaam" className="behance" aria-label="Behance" target="_blank" rel="noreferrer"><img src="/assets/a5de7.svg" alt="" /></a><a href="mailto:rishanaihthi@gmail.com" aria-label="Email Rishana"><img src="/assets/7ed09.svg" alt="" /></a></div></div></section>
+<section className="about" id="about" data-node-id="2064:175"><SectionHeading className="mobile-heading">About <em>Me.</em></SectionHeading><div className="about-picture"><img src="/assets/0daa2.png" alt="Portrait of Rishana in an embroidered top" /></div><div className="about-copy"><p className="intro">I’m Rishana, UI/UX Designer</p><h3>I don't just design how things look<br />I understand how they work.</h3><p>{forUae ? "I am Rishana A M, a UI/UX designer and frontend developer working remotely with businesses and product teams across the UAE." : "With a background in frontend development, I bring together design thinking and technical knowledge to create intuitive, user-friendly digital experiences."}</p><p>{forUae ? "We start with your audience, goals, and brand materials. I sketch the site structure and review the key screens with you in Figma before we agree on the build and handoff." : "My skills extend to Adobe Photoshop and Illustrator, complementing my UI/UX design expertise with visual creativity."}</p><p>{forUae ? "If your site needs English and Arabic content, share both in the brief so we can review how each version reads and lays out on mobile and desktop." : "By leveraging AI tools like Claude and Codex, I streamline the entire website creation process — from UX ideation and UI design to functional development."}</p><div className="socials"><a href="https://www.linkedin.com/in/rishana-a-m-40b607248" aria-label="LinkedIn" target="_blank" rel="noreferrer"><img src="/assets/148aa.svg" alt="" /></a><a href="https://www.behance.net/rishanaam" className="behance" aria-label="Behance" target="_blank" rel="noreferrer"><img src="/assets/a5de7.svg" alt="" /></a><a href="mailto:rishanaihthi@gmail.com" aria-label="Email Rishana"><img src="/assets/7ed09.svg" alt="" /></a><a className="download-cv" href="/assets/rishana-am-cv.pdf" download="Rishana-A-M-CV.pdf">Download CV</a></div></div></section>
 </div>
 <section className="skills" id="skills" data-node-id="2047:171"><div className="skills-info"><SectionHeading><span className="skills-heading-first-line">Skills &amp;</span>{" "}<em>Tools</em></SectionHeading><p>A blend of UI/UX design skills and tools for turning ideas into intuitive, visually engaging digital experiences.</p><div className="skill-tabs" role="tablist" aria-label="Skill categories"><button role="tab" aria-selected="true" aria-controls="skill-design" id="tab-design" data-skill="0">Design &<br />Collaboration<img src="/assets/27d2a.svg" alt="" /></button><button role="tab" aria-selected="false" aria-controls="skill-prototype" id="tab-prototype" data-skill="1">Prototyping &<br />Interaction<img src="/assets/90039.svg" alt="" /></button><button role="tab" aria-selected="false" aria-controls="skill-web" id="tab-web" data-skill="2">Web &<br />Development<img src="/assets/90039.svg" alt="" /></button></div></div><div className="skills-cards"><article id="skill-design" role="tabpanel" aria-labelledby="tab-design" className="skill-card design-card"><p>Figma AI Tools<br />Photoshop<br />Codex & Claude<br />Illustrator</p><img src="/assets/7edf0.svg" alt="Design pen and idea illustration" /></article><article id="skill-prototype" role="tabpanel" aria-labelledby="tab-prototype" className="skill-card prototype-card"><p>Wireframing<br />Typography & layouts<br />Spacing & grid systems<br />User-centric design<br />Mobile & web UI design</p><img src="/assets/7a657.svg" alt="Touch gesture illustration" /></article><article id="skill-web" role="tabpanel" aria-labelledby="tab-web" className="skill-card web-card"><p>Next js<br />Shopify<br />HTML & CSS<br />Git</p><img src="/assets/70e43.svg" alt="Website browser illustration" /></article></div></section>
 <div className="page-width">
